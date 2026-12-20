@@ -52,7 +52,7 @@ export function ResultsPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.25 + i * 0.35, type: 'spring', damping: 16 }}
-            className={`note ${a.is_top ? 'note-yellow' : noteColor(i + 1)} relative rounded-md p-4 text-ink ${a.is_top ? 'ring-4 ring-brand' : ''}`}
+            className={`note ${a.is_top ? 'note-yellow' : noteColor(i + 1)} relative rounded-md p-4 text-ink ${a.is_top ? 'outline-4 outline-brand' : ''}`}
           >
             {a.is_top && <span className="wiggle absolute -top-4 end-3 text-3xl">👑</span>}
             <div className="mb-3">

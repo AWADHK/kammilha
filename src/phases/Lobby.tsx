@@ -75,14 +75,14 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
         </h2>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
           {players.map((p, i) => (
-            <div key={p.user_id} className={`note ${noteColor(i)} ${noteTilt(i)} pop-in flex flex-col items-center rounded-md px-2 pb-2.5 pt-3 text-ink`}>
+            <div key={p.user_id} className="pop-in"><div className={`note ${noteColor(i)} ${noteTilt(i)} flex flex-col items-center rounded-md px-2 pb-2.5 pt-3 text-ink`}>
               <div className="relative">
                 <Avatar avatar={p.avatar} size={48} dim={!isOnline(p)} />
                 {p.user_id === room.owner_id && <span className="absolute -top-2 end-0 text-lg">👑</span>}
               </div>
               <span className="mt-1.5 w-full truncate text-center text-sm font-bold" dir="auto">{p.name}</span>
               {p.user_id === me && <span className="text-[10px] font-bold text-ink/50">{d.you}</span>}
-            </div>
+            </div></div>
           ))}
           {Array.from({ length: Math.max(0, MIN_PLAYERS - players.length) }, (_, i) => (
             <div key={`empty${i}`} className="grid h-[104px] place-items-center rounded-md border-2 border-dashed border-white/25 text-2xl text-white/30">?</div>
