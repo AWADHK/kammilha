@@ -1,0 +1,11 @@
+{
+  "name": "كمّلها!",
+  "short_name": "كمّلها",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11474b",
+  "theme_color": "#0a3134",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
