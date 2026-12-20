@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* كمّلها look: a dark teal board with paper notes pinned on it,
+     sunflower yellow buttons, Lalezar for big titles */
+  --color-board: #11474b;
+  --color-board-dark: #0a3134;
+  --color-board-light: #1a5b5f;
+  --color-ink: #1f2a2c;
+  --color-paper: #fffaf0;
+  --color-cream: #f5edd9;
+  --color-line: #e6dcc3;
+  --color-brand: #ffc93c;
+  --color-brand-dark: #d79d12;
+  --color-brand-soft: #fff1c4;
+  --color-sea: #1f9e90;
+  --color-sea-soft: #daf3ee;
+  --color-mint: #34c77b;
+  --color-sun: #ffc93c;
+  --color-pop: #ff6b6b;
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lalezar", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body {
+  background-color: var(--color-board);
+  /* little dots like a pin board */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+  color: #ffffff;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+body { font-family: var(--font-sans); }
+
+/* old phones dont know dvh, so 100vh first */
+.min-h-app { min-height: 100vh; }
+@supports (min-height: 100dvh) { .min-h-app { min-height: 100dvh; } }
+
+[dir="auto"] { text-align: match-parent; }
+
+.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+
+.shadow-soft { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 0 12px 26px -14px rgba(0, 0, 0, 0.45); }
+.shadow-lift { box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1), 0 24px 44px -18px rgba(0, 0, 0, 0.6); }
+
+/* paper notes, slightly turned (transform, not the new rotate property, so old chrome is fine) */
+.note { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1), 0 14px 22px -14px rgba(0, 0, 0, 0.55); }
+.tilt-l { transform: rotate(-1.6deg); }
+.tilt-r { transform: rotate(1.4deg); }
+.tilt-0 { transform: none; }
+.note-yellow { background: #ffe684; }
+.note-pink { background: #ffc2d1; }
+.note-sky { background: #b5e3ff; }
+.note-mint { background: #bff2cb; }
+.note-lilac { background: #dccdff; }
+.note-peach { background: #ffd3ad; }
+
+/* tape strip on top of a note */
+.tape { position: relative; }
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  margin-left: -35px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transform: rotate(-2deg);
+}
+
+/* the blank in a sentence, and an answer written into it */
+.blank {
+  display: inline-block;
+  min-width: 4.5em;
+  border-bottom: 3px dashed rgba(31, 42, 44, 0.45);
+  margin: 0 0.15em;
+  line-height: 1.1;
+}
+.filled {
+  background: linear-gradient(transparent 55%, rgba(255, 201, 60, 0.75) 55%);
+  padding: 0 0.15em;
+  font-weight: 700;
+}
+
+/* chunky buttons: a solid base under the button that goes away when pressed */
+.btn-3d { box-shadow: 0 4px 0 var(--btn-base, #d79d12); }
+.btn-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--btn-base, #d79d12); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.pop-in { animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes pop-in {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.wiggle { animation: wiggle 1.6s ease-in-out infinite; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.6; }
+}
+.confetti { animation: confetti-fall linear forwards; }
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; transform: translateY(-20px) scale(1.15); }
+  100% { transform: translateY(-70vh) scale(1); opacity: 0; }
+}
+.float-up { animation: float-up 2.5s ease-out forwards; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti, .float-up, .wiggle, .pop-in, .caret { animation: none; }
+}
